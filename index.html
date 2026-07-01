@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Aravindraj Kasilingam">
+    <meta name="description"
+        content="Aravindraj Kasilingam - Junior Game Developer Portfolio. Unity3D, C#, and Full-Stack Web Developer. Explore interactive RPG stats, game projects quest log, and a real-time 3D character viewer.">
+    <meta name="keywords"
+        content="Unity3D, Game Developer, C#, Portfolio, Three.js, GSAP, WebGL, 3D Character, Game Dev Portfolio">
+    <title>Aravindraj Kasilingam | Junior Game Developer Portfolio</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- GSAP & Three.js Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body class="no-scroll">
+
+    <!-- Game Preloader Screen -->
+    <div id="game-preloader" class="preloader-overlay">
+        <div class="loader-content">
+            <div class="cyber-scan"></div>
+            <div class="loader-logo">
+                <i class="fa-solid fa-gamepad logo-icon animate-pulse"></i>
+                <h1>ARAVINDRAJ</h1>
+                <p class="loader-subtitle">PORTFOLIO ENGINE v1.0.0</p>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="loader-bar-fill"></div>
+                <div class="progress-glow"></div>
+            </div>
+
+            <div class="loader-status">
+                <span id="loader-status-text">INITIALIZING ENGINE...</span>
+                <span id="loader-percentage">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Retro Sound Effects Control HUD -->
+    <div class="hud-sound-control">
+        <button id="sound-toggle-btn" class="hud-btn" title="Toggle Synth SFX">
+            <i class="fa-solid fa-volume-high"></i>
+            <span>SFX ON</span>
+        </button>
+    </div>
+
+    <!-- Navigation HUD -->
+    <header class="hud-navbar">
+        <div class="hud-logo">
+            <span class="logo-accent">&lt;</span>
+            <span class="logo-text">ARAVINDRAJ</span>
+            <span class="logo-accent">/&gt;</span>
+        </div>
+        <nav class="hud-nav-links">
+            <a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i> HOME</a>
+            <a href="#character-sheet" class="nav-link"><i class="fa-solid fa-user-ninja"></i> STATS</a>
+            <a href="#quest-log" class="nav-link"><i class="fa-solid fa-book-journal-whills"></i> QUESTS</a>
+            <a href="#chronicles" class="nav-link"><i class="fa-solid fa-hourglass-half"></i> CHRONICLES</a>
+            <a href="#achievements" class="nav-link"><i class="fa-solid fa-award"></i> ACHIEVEMENTS</a>
+            <a href="#guild" class="nav-link"><i class="fa-solid fa-envelope"></i> GUILD</a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="content-container">
+
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section active-section">
+            <div class="hero-grid">
+
+                <!-- Hero Left: Bio and Contact Info -->
+                <div class="hero-left-content">
+                    <div class="glitch-title-container">
+                        <span class="hero-badge animate-flicker">CLASS: JUNIOR GAME DEVELOPER</span>
+                        <h1 class="hero-main-title" data-text="ARAVINDRAJ KASILINGAM">ARAVINDRAJ KASILINGAM</h1>
+                        <p class="hero-tagline">Unity3D Specialist &bull; C# Scripter &bull; Full-Stack Web Developer
+                        </p>
+                    </div>
+
+                    <div class="hero-bio-box">
+                        <p>
+                            Creative and technically versatile game developer with a B.E. in Computer Science.
+                            Specialized in Unity3D, C#, and 2D/3D art pipelines. Published commercial projects
+                            and mentored over 300+ students in software engineering. Ready to build immersive
+                            gameplay mechanics, physics layers, and UI/UX systems.
+                        </p>
+                    </div>
+
+                    <div class="hero-quick-stats">
+                        <div class="quick-stat-item">
+                            <span class="stat-num">3+</span>
+                            <span class="stat-lbl">Years Training Experience</span>
+                        </div>
+                        <div class="quick-stat-item">
+                            <span class="stat-num">1</span>
+                            <span class="stat-lbl">Commercial Game Live</span>
+                        </div>
+                        <div class="quick-stat-item">
+                            <span class="stat-num">300+</span>
+                            <span class="stat-lbl">Students Mentored</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta-buttons">
+                        <a href="#quest-log" class="btn btn-primary sound-click"><i class="fa-solid fa-scroll"></i>
+                            LAUNCH QUEST LOG</a>
+                        <a href="#guild" class="btn btn-secondary sound-click"><i class="fa-solid fa-signature"></i>
+                            JOIN GUILD (CONTACT)</a>
+                        <a href="Aravindraj_Professional_Resume1.pdf" target="_blank"
+                            class="btn btn-tertiary sound-click"><i class="fa-solid fa-file-pdf"></i> DOWNLOAD
+                            RESUME</a>
+                    </div>
+
+                    <div class="hero-social-dock">
+                        <a href="mailto:aravindraj583@gmail.com" class="social-icon sound-click" title="Email"
+                            target="_blank"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://github.com/aravindraj583" class="social-icon sound-click" title="GitHub"
+                            target="_blank"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://aravindrajarj.itch.io/forest-road" class="social-icon sound-click"
+                            title="Itch.io" target="_blank"><i class="fa-brands fa-itch-io"></i></a>
+                        <a href="https://linkedin.com/in/aravindraj-arj" class="social-icon sound-click"
+                            title="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                        <span class="social-phone-dock"><i class="fa-solid fa-phone"></i> +91 9500546803</span>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Three.js 3D Viewport -->
+                <div class="hero-right-content">
+                    <div class="canvas-3d-wrapper">
+                        <div class="hud-corners"></div>
+                        <div class="viewport-title">
+                            <i class="fa-solid fa-cube"></i> WEBGL MODEL VIEWER: AVATAR_v2.0
+                        </div>
+                        <div id="character-canvas-container" class="canvas-container">
+                            <!-- Three.js Canvas gets injected here -->
+                        </div>
+
+                        <!-- 3D Model Customizer HUD Panels -->
+                        <div class="character-controls-panel">
+                            <div class="ctrl-group">
+                                <span class="ctrl-label"><i class="fa-solid fa-paint-brush"></i> ARMOR COLOR:</span>
+                                <div class="color-selectors">
+                                    <button class="color-btn active cyan sound-click" data-color="cyan"
+                                        title="Electric Cyan"></button>
+                                    <button class="color-btn green sound-click" data-color="green"
+                                        title="Poison Green"></button>
+                                    <button class="color-btn violet sound-click" data-color="violet"
+                                        title="Neon Violet"></button>
+                                </div>
+                            </div>
+
+                            <div class="ctrl-group">
+                                <span class="ctrl-label"><i class="fa-solid fa-eye"></i> SHADER:</span>
+                                <div class="toggle-selectors">
+                                    <button id="wireframe-btn" class="ctrl-toggle sound-click">WIREFRAME OFF</button>
+                                    <button id="sword-glow-btn" class="ctrl-toggle active sound-click">WEAPON GLOW
+                                        ON</button>
+                                </div>
+                            </div>
+
+                            <div class="ctrl-group">
+                                <span class="ctrl-label"><i class="fa-solid fa-person-running"></i> ANIMATION:</span>
+                                <div class="anim-selectors">
+                                    <button class="anim-btn active sound-click" data-anim="hover"><i
+                                            class="fa-solid fa-wind"></i> HOVER</button>
+                                    <button class="anim-btn sound-click" data-anim="attack"><i
+                                            class="fa-solid fa-circle-play"></i> ATTACK</button>
+                                    <button class="anim-btn sound-click" data-anim="spin"><i
+                                            class="fa-solid fa-rotate"></i> SPIN</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Character Sheet (Stats & Competencies) -->
+        <section id="character-sheet" class="section character-section">
+            <h2 class="section-title"><i class="fa-solid fa-user-ninja"></i> CHARACTER SHEET</h2>
+
+            <div class="sheet-grid">
+
+                <!-- RPG Stats & Level Box -->
+                <div class="rpg-profile-card">
+                    <div class="hud-corners"></div>
+                    <div class="profile-header">
+                        <div class="profile-avatar-container">
+                            <div class="avatar-ring"></div>
+                            <!-- Styled SVG retro game developer icon -->
+                            <svg class="profile-avatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="48" fill="var(--bg-card)" stroke="var(--accent-glow)"
+                                    stroke-width="2" />
+                                <path d="M50 25c-8.3 0-15 6.7-15 15s6.7 15 15 15 15-6.7 15-15-6.7-15-15-15z"
+                                    fill="var(--accent-glow)" />
+                                <path d="M50 60c-15.6 0-30 8-30 18v6h60v-6c0-10-14.4-18-30-18z"
+                                    fill="var(--accent-glow)" />
+                            </svg>
+                        </div>
+                        <div class="profile-title-details">
+                            <h3>ARAVINDRAJ K.</h3>
+                            <p class="class-title">LEVEL 26 GAME DEV</p>
+                            <div class="xp-bar-container">
+                                <span class="xp-label">XP: 9999 / 9999 (MAX)</span>
+                                <div class="xp-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="attributes-list">
+                        <h4>ATTRIBUTES</h4>
+
+                        <div class="attribute-item" title="Coding robustness & language fluency">
+                            <div class="attr-header">
+                                <span class="attr-name"><i class="fa-solid fa-dumbbell"></i> STR (Strength / C#
+                                    Scripting)</span>
+                                <span class="attr-val">85 / 100</span>
+                            </div>
+                            <div class="attr-bar">
+                                <div class="attr-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="attribute-item" title="Speed of prototyping & game design flexibility">
+                            <div class="attr-header">
+                                <span class="attr-name"><i class="fa-solid fa-person-running"></i> DEX (Dexterity /
+                                    Prototyping)</span>
+                                <span class="attr-val">80 / 100</span>
+                            </div>
+                            <div class="attr-bar">
+                                <div class="attr-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div class="attribute-item" title="AI logic, math skills & design patterns">
+                            <div class="attr-header">
+                                <span class="attr-name"><i class="fa-solid fa-brain"></i> INT (Intelligence / Gameplay
+                                    AI)</span>
+                                <span class="attr-val">90 / 100</span>
+                            </div>
+                            <div class="attr-bar">
+                                <div class="attr-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="attribute-item" title="Build pipelines, profiling, & performance optimizations">
+                            <div class="attr-header">
+                                <span class="attr-name"><i class="fa-solid fa-shield-halved"></i> VIT (Vitality /
+                                    Optimization)</span>
+                                <span class="attr-val">85 / 100</span>
+                            </div>
+                            <div class="attr-bar">
+                                <div class="attr-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="attribute-item" title="Academic training background & mentorship depth">
+                            <div class="attr-header">
+                                <span class="attr-name"><i class="fa-solid fa-scroll"></i> WIS (Wisdom /
+                                    Mentorship)</span>
+                                <span class="attr-val">95 / 100</span>
+                            </div>
+                            <div class="attr-bar">
+                                <div class="attr-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <div class="attribute-item" title="Communication, client relations & coordination">
+                            <div class="attr-header">
+                                <span class="attr-name"><i class="fa-solid fa-comments"></i> CHA (Charisma /
+                                    Teamwork)</span>
+                                <span class="attr-val">88 / 100</span>
+                            </div>
+                            <div class="attr-bar">
+                                <div class="attr-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Trees & Tabs -->
+                <div class="skills-tab-container">
+                    <div class="hud-corners"></div>
+                    <div class="skills-tabs-header">
+                        <button class="skill-tab-btn active sound-click" data-tab="engine"><i
+                                class="fa-solid fa-gamepad"></i> ACTIVE SKILLS (ENGINE)</button>
+                        <button class="skill-tab-btn sound-click" data-tab="programming"><i
+                                class="fa-solid fa-code"></i> PASSIVE SKILLS (CODE & ART)</button>
+                        <button class="skill-tab-btn sound-click" data-tab="inventory"><i
+                                class="fa-solid fa-briefcase"></i> INVENTORY (TOOLS)</button>
+                    </div>
+
+                    <!-- Engine Tab -->
+                    <div class="skill-tab-content active" id="tab-engine">
+                        <div class="skills-grid">
+                            <div class="skill-node sound-click"
+                                data-desc="Expertise in Unity3D LTS versions (2022 LTS), scripting in C#, setting up scene architecture, and managing editor pipelines.">
+                                <div class="node-icon"><i class="fa-solid fa-cubes"></i></div>
+                                <div class="node-details">
+                                    <h5>Unity3D Engine</h5>
+                                    <div class="node-level">LEVEL 5 (MASTER)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Setting up 2D Rigidbodies, triggers, colliders, raycasting, custom gravity factors, and resolving collision matrix problems.">
+                                <div class="node-icon"><i class="fa-solid fa-gauge-simple-high"></i></div>
+                                <div class="node-details">
+                                    <h5>Physics 2D / 3D</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Designing responsive player motion, double jumps, dash mechanics, input systems, and platformer controllers.">
+                                <div class="node-icon"><i class="fa-solid fa-gamepad"></i></div>
+                                <div class="node-details">
+                                    <h5>Player Controllers</h5>
+                                    <div class="node-level">LEVEL 5 (MASTER)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Implementing waypoint patrols, chase states, custom line-of-sight triggers, and state machine enemy intelligence.">
+                                <div class="node-icon"><i class="fa-solid fa-robot"></i></div>
+                                <div class="node-details">
+                                    <h5>Enemy AI States</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Optimizing performance by recycling game entities (bullets, particles, enemies). Reduces garbage collector spikes.">
+                                <div class="node-icon"><i class="fa-solid fa-arrows-spin"></i></div>
+                                <div class="node-details">
+                                    <h5>Object Pooling</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Writing asynchronous code structures in C# to manage timers, transitions, frame-by-frame delays, and procedural events.">
+                                <div class="node-icon"><i class="fa-solid fa-hourglass-start"></i></div>
+                                <div class="node-details">
+                                    <h5>Coroutines</h5>
+                                    <div class="node-level">LEVEL 5 (MASTER)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Creating data-driven gameplay parameters, item catalogs, and skill states to decouple code from assets.">
+                                <div class="node-icon"><i class="fa-solid fa-database"></i></div>
+                                <div class="node-details">
+                                    <h5>ScriptableObjects</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Constructing layouts, maps, levels, collision paths, and tilesets dynamically.">
+                                <div class="node-icon"><i class="fa-solid fa-map"></i></div>
+                                <div class="node-details">
+                                    <h5>Tilemaps & Grid</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code & Art Tab -->
+                    <div class="skill-tab-content" id="tab-programming">
+                        <div class="skills-grid">
+                            <div class="skill-node sound-click"
+                                data-desc="Core object-oriented scripting language for Unity, focusing on clean architecture, namespaces, generics, and LINQ.">
+                                <div class="node-icon"><i class="fa-solid fa-c"></i><span
+                                        style="font-weight: 700;">#</span></div>
+                                <div class="node-details">
+                                    <h5>C# Scripting</h5>
+                                    <div class="node-level">LEVEL 5 (MASTER)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Advanced scripting, automation pipelines, machine learning logic, and database manipulation.">
+                                <div class="node-icon"><i class="fa-brands fa-python"></i></div>
+                                <div class="node-details">
+                                    <h5>Python</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Full stack web app design, component architecture, state management with Redux/Context.">
+                                <div class="node-icon"><i class="fa-brands fa-react"></i></div>
+                                <div class="node-details">
+                                    <h5>React.js</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Robust backend framework. Designing REST APIs, database schemas, and session controls.">
+                                <div class="node-icon"><i class="fa-solid fa-server"></i></div>
+                                <div class="node-details">
+                                    <h5>Django</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Low-level memory optimization, memory-constrained prototyping, and structural concepts.">
+                                <div class="node-icon"><i class="fa-solid fa-terminal"></i></div>
+                                <div class="node-details">
+                                    <h5>C / C++</h5>
+                                    <div class="node-level">LEVEL 3 (PROFICIENT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="3D asset pipeline: low-poly character and environment modeling, rigging, and UV mapping.">
+                                <div class="node-icon"><i class="fa-solid fa-cube"></i></div>
+                                <div class="node-details">
+                                    <h5>Maya 3D Modeling</h5>
+                                    <div class="node-level">LEVEL 3 (PROFICIENT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Designing vector assets, game logos, interfaces, sprite-sheets, and 2D frame-by-frame anims.">
+                                <div class="node-icon"><i class="fa-solid fa-palette"></i></div>
+                                <div class="node-details">
+                                    <h5>Photoshop / Illustrator</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="High-fidelity wireframing, UX logic maps, game HUD designs, and developer handoff specs.">
+                                <div class="node-icon"><i class="fa-brands fa-figma"></i></div>
+                                <div class="node-details">
+                                    <h5>Figma / Adobe XD</h5>
+                                    <div class="node-level">LEVEL 4 (EXPERT)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Tab -->
+                    <div class="skill-tab-content" id="tab-inventory">
+                        <div class="skills-grid">
+                            <div class="skill-node sound-click"
+                                data-desc="Compiling game builds to WebGL to run directly in modern browsers with optimized memory structures.">
+                                <div class="node-icon"><i class="fa-solid fa-globe"></i></div>
+                                <div class="node-details">
+                                    <h5>WebGL Export</h5>
+                                    <div class="node-level">SLOT 1 (EQUIPPED)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Packaging, signing, and profiling games to run smoothly on Android phones and tablets.">
+                                <div class="node-icon"><i class="fa-brands fa-android"></i></div>
+                                <div class="node-details">
+                                    <h5>Android APK</h5>
+                                    <div class="node-level">SLOT 2 (EQUIPPED)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Publishing web, desktop, and mobile builds on the itch.io platform and managing itch dashboard metrics.">
+                                <div class="node-icon"><i class="fa-brands fa-itch-io"></i></div>
+                                <div class="node-details">
+                                    <h5>Itch.io Publishing</h5>
+                                    <div class="node-level">SLOT 3 (EQUIPPED)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Using Git, branch patterns (GitFlow), commit standards, and merge resolutions for source control.">
+                                <div class="node-icon"><i class="fa-brands fa-git-alt"></i></div>
+                                <div class="node-details">
+                                    <h5>Git & GitHub</h5>
+                                    <div class="node-level">SLOT 4 (EQUIPPED)</div>
+                                </div>
+                            </div>
+                            <div class="skill-node sound-click"
+                                data-desc="Leveraging LLMs (Claude, ChatGPT, Gemini) for quick engine diagnostics, C# scripts debugging, and logic reviews.">
+                                <div class="node-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                <div class="node-details">
+                                    <h5>AI Workflow Tools</h5>
+                                    <div class="node-level">SLOT 5 (EQUIPPED)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Description Panel -->
+                    <div class="skill-desc-panel">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="skill-desc-text">Select any skill node from the tabs above to read full details and
+                            experience levels.</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Quest Log (Projects) -->
+        <section id="quest-log" class="section quest-section">
+            <h2 class="section-title"><i class="fa-solid fa-book-journal-whills"></i> QUEST LOG</h2>
+
+            <div class="quest-layout">
+
+                <!-- Quests List (Journal Index) -->
+                <div class="quests-sidebar">
+                    <div class="hud-corners"></div>
+                    <div class="quest-category-title">MAIN QUESTS (GAME DEV)</div>
+                    <div class="quest-item active sound-click" data-quest="forest-road">
+                        <div class="quest-status completed"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="quest-meta">
+                            <span class="quest-name">Forest Road (Commercial)</span>
+                            <span class="quest-reward">WebGL, C#, Unity</span>
+                        </div>
+                    </div>
+
+                    <div class="quest-item sound-click" data-quest="platformer">
+                        <div class="quest-status completed"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="quest-meta">
+                            <span class="quest-name">2D Retro Platformer</span>
+                            <span class="quest-reward">Waypoints AI, Physics</span>
+                        </div>
+                    </div>
+
+                    <div class="quest-item sound-click" data-quest="mobile-game">
+                        <div class="quest-status completed"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="quest-meta">
+                            <span class="quest-name">Mobile Casual Game</span>
+                            <span class="quest-reward">Object Pooling, Leaderboard</span>
+                        </div>
+                    </div>
+
+                    <div class="quest-category-title">SIDE QUESTS (FREELANCE)</div>
+
+                    <div class="quest-item sound-click" data-quest="protein-point">
+                        <div class="quest-status completed"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="quest-meta">
+                            <span class="quest-name">Billing: Protein Point</span>
+                            <span class="quest-reward">React.js, Python, Django</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quest Details (Journal Sheet) -->
+                <div class="quest-details-panel">
+                    <div class="hud-corners"></div>
+
+                    <!-- Quest: Forest Road -->
+                    <div class="quest-tab-content active" id="quest-forest-road">
+                        <div class="quest-header">
+                            <div class="quest-header-left">
+                                <span class="quest-type-tag main-quest">MAIN QUEST</span>
+                                <h3>Forest Road (Published Commercial Game)</h3>
+                                <p class="quest-date"><i class="fa-regular fa-calendar"></i> COMPLETED: 2026 &bull; <i
+                                        class="fa-solid fa-link"></i> <a
+                                        href="https://aravindrajarj.itch.io/forest-road" target="_blank"
+                                        class="cyber-link">aravindrajarj.itch.io/forest-road</a></p>
+                            </div>
+                            <div class="quest-header-right">
+                                <span class="loot-tag"><i class="fa-solid fa-sack-dollar"></i> LOOT: 10,000 XP</span>
+                            </div>
+                        </div>
+
+                        <div class="quest-body">
+                            <div class="quest-desc">
+                                <p><strong>Description:</strong> Designed, developed, and published a complete 2D
+                                    adventure game from scratch on Itch.io. Managed full gameplay architecture, physics
+                                    constraints, level construction, and WebGL packaging.</p>
+                            </div>
+
+                            <div class="quest-objectives">
+                                <h5><i class="fa-solid fa-list-check"></i> QUEST OBJECTIVES:</h5>
+                                <ul>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Designed complete gameplay
+                                        loop: responsive controller, collectibles, and health state transitions.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Programmed enemy patrol AI
+                                        and collision reactions.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Structured AudioMixer
+                                        pipelines for dynamic game soundscapes.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Managed project repository
+                                        version control using Git and deployed to Itch.io via optimized WebGL build.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="quest-media-box">
+                                <img src="assets/forest_road_preview.png" alt="Forest Road Game Preview"
+                                    class="quest-preview-img">
+                                <div class="quest-media-overlay">
+                                    <a href="https://aravindrajarj.itch.io/forest-road" target="_blank"
+                                        class="btn btn-primary sound-click"><i class="fa-solid fa-play"></i> PLAY ON
+                                        ITCH.IO</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quest: 2D Platformer -->
+                    <div class="quest-tab-content" id="quest-platformer">
+                        <div class="quest-header">
+                            <div class="quest-header-left">
+                                <span class="quest-type-tag main-quest">MAIN QUEST</span>
+                                <h3>2D Retro Platformer Prototype</h3>
+                                <p class="quest-date"><i class="fa-regular fa-calendar"></i> COMPLETED: 2026 &bull; <i
+                                        class="fa-brands fa-github"></i> <a href="https://github.com/aravindraj583"
+                                        target="_blank" class="cyber-link">github.com/aravindraj583</a></p>
+                            </div>
+                            <div class="quest-header-right">
+                                <span class="loot-tag"><i class="fa-solid fa-sack-dollar"></i> LOOT: 8,000 XP</span>
+                            </div>
+                        </div>
+
+                        <div class="quest-body">
+                            <div class="quest-desc">
+                                <p><strong>Description:</strong> A high-performance 2D arcade platformer focusing on
+                                    tight physics controls and level layouts. Used waypoint navigation for patrolling
+                                    enemies, and custom trigger matrices.</p>
+                            </div>
+
+                            <div class="quest-objectives">
+                                <h5><i class="fa-solid fa-list-check"></i> QUEST OBJECTIVES:</h5>
+                                <ul>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Coded movement vectors:
+                                        double jump, friction layers, and slide controllers.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Built patrolling/chasing
+                                        enemy AI classes using modular Waypoints script patterns.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Created audio-trigger
+                                        systems for SFX, UI hover, and particle effects.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Exported WebGL test builds
+                                        hosted on Itch.io.</li>
+                                </ul>
+                            </div>
+
+                            <div class="quest-media-box">
+                                <img src="assets/platformer_preview.png" alt="2D Platformer Preview"
+                                    class="quest-preview-img">
+                                <div class="quest-media-overlay">
+                                    <a href="https://github.com/aravindraj583" target="_blank"
+                                        class="btn btn-primary sound-click"><i class="fa-brands fa-github"></i> VIEW ON
+                                        GITHUB</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quest: Mobile Casual Game -->
+                    <div class="quest-tab-content" id="quest-mobile-game">
+                        <div class="quest-header">
+                            <div class="quest-header-left">
+                                <span class="quest-type-tag main-quest">MAIN QUEST</span>
+                                <h3>Mobile Casual Arcade Game</h3>
+                                <p class="quest-date"><i class="fa-regular fa-calendar"></i> COMPLETED: 2026 &bull; <i
+                                        class="fa-solid fa-mobile-screen-button"></i> Android APK Deployment</p>
+                            </div>
+                            <div class="quest-header-right">
+                                <span class="loot-tag"><i class="fa-solid fa-sack-dollar"></i> LOOT: 9,000 XP</span>
+                            </div>
+                        </div>
+
+                        <div class="quest-body">
+                            <div class="quest-desc">
+                                <p><strong>Description:</strong> A rapid-fire touch-first mobile game. Leveraged Unity
+                                    Object Pooling structures to handle intensive project-drawing requirements and
+                                    deployed directly onto Android hardware.</p>
+                            </div>
+
+                            <div class="quest-objectives">
+                                <h5><i class="fa-solid fa-list-check"></i> QUEST OBJECTIVES:</h5>
+                                <ul>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Built dynamic Object Pool
+                                        class managers, reducing runtime allocations and saving draw calls by ~40%.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Designed input layout
+                                        using Unity's New Input System optimized for mobile portrait layouts.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Built local leaderboards
+                                        using PlayerPrefs persistent data serializers.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Fixed memory leaks using
+                                        Unity Profiler and successfully exported APK.</li>
+                                </ul>
+                            </div>
+
+                            <div class="quest-media-box">
+                                <img src="assets/mobile_game_preview.png" alt="Mobile Game Preview"
+                                    class="quest-preview-img">
+                                <div class="quest-media-overlay">
+                                    <span class="panel-badge-glow">ANDROID MOBILE BUILD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quest: Protein Point -->
+                    <div class="quest-tab-content" id="quest-protein-point">
+                        <div class="quest-header">
+                            <div class="quest-header-left">
+                                <span class="quest-type-tag side-quest">SIDE QUEST</span>
+                                <h3>Protein Point Billing & Inventory System</h3>
+                                <p class="quest-date"><i class="fa-regular fa-calendar"></i> COMPLETED: 2026 &bull;
+                                    Commercial Freelance Project</p>
+                            </div>
+                            <div class="quest-header-right">
+                                <span class="loot-tag"><i class="fa-solid fa-sack-dollar"></i> LOOT: 12,000 XP</span>
+                            </div>
+                        </div>
+
+                        <div class="quest-body">
+                            <div class="quest-desc">
+                                <p><strong>Description:</strong> Built a complete billing, stock management, and reports
+                                    suite for a retail health store. Delivered fully functional web-connected frontend
+                                    and local desktop installers.</p>
+                            </div>
+
+                            <div class="quest-objectives">
+                                <h5><i class="fa-solid fa-list-check"></i> QUEST OBJECTIVES:</h5>
+                                <ul>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Designed inventory
+                                        databases using Python and Django backend APIs.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Created modern, fluid
+                                        transaction dashboards in React.js.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Implemented sales
+                                        reporting, PDF receipt generation, and real-time stock alerts.</li>
+                                    <li><i class="fa-solid fa-square-check obj-complete"></i> Handled customer
+                                        communication, scoped deliverables, and completed within timeline.</li>
+                                </ul>
+                            </div>
+
+                            <div class="quest-media-box">
+                                <img src="assets/protein_point_preview.png" alt="Billing Software Preview"
+                                    class="quest-preview-img">
+                                <div class="quest-media-overlay">
+                                    <span class="panel-badge-glow">COMMERCIAL WEB & DESKTOP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Chronicles (Timeline of Experience & Education) -->
+        <section id="chronicles" class="section chronicles-section">
+            <h2 class="section-title"><i class="fa-solid fa-hourglass-half"></i> CHRONICLES</h2>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <!-- Chronicle 1 -->
+                <div class="timeline-item left reveal-left">
+                    <div class="timeline-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="timeline-content">
+                        <div class="hud-corners"></div>
+                        <span class="timeline-date">Oct 2021 – May 2024</span>
+                        <h4>Technical Trainer</h4>
+                        <h5>Xplore It Corp, Coimbatore</h5>
+                        <p class="timeline-body">
+                            Trained and mentored 300+ students in Python programming, full stack React.js + Django
+                            architectures, and C/C++ core modules.
+                            Created educational video materials, standardized technical documentation across
+                            departments, and aligned curriculums with software design best practices.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chronicle 2 -->
+                <div class="timeline-item right reveal-right">
+                    <div class="timeline-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <div class="timeline-content">
+                        <div class="hud-corners"></div>
+                        <span class="timeline-date">Jul 2017 – Oct 2020</span>
+                        <h4>Gym Instructor & Health Club Associate</h4>
+                        <h5>Future Game and Hotel Services, Coimbatore</h5>
+                        <p class="timeline-body">
+                            Managed training schedules, customized fitness blueprints, and oversaw daily client progress
+                            tracking for over 100+ active members.
+                            Demonstrated strict discipline, goal orientation, and time management.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chronicle 3 -->
+                <div class="timeline-item left reveal-left">
+                    <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="timeline-content">
+                        <div class="hud-corners"></div>
+                        <span class="timeline-date">2012 – 2016</span>
+                        <h4>B.E. Computer Science & Engineering</h4>
+                        <h5>Karpagam University, Coimbatore</h5>
+                        <p class="timeline-body">
+                            Acquired fundamentals of computer science, algorithms, software engineering principles,
+                            computer graphics, and database management systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chronicle 4 -->
+                <div class="timeline-item right reveal-right">
+                    <div class="timeline-icon"><i class="fa-solid fa-school"></i></div>
+                    <div class="timeline-content">
+                        <div class="hud-corners"></div>
+                        <span class="timeline-date">2009 – 2012</span>
+                        <h4>Secondary Education (HSC & SSLC)</h4>
+                        <h5>AVB Matriculation & Ideal Matriculation School</h5>
+                        <p class="timeline-body">
+                            Completed higher secondary school focusing on Mathematics and Computer Science fields.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Achievements Board -->
+        <section id="achievements" class="section achievements-section">
+            <h2 class="section-title"><i class="fa-solid fa-award"></i> ACHIEVEMENTS UNLOCKED</h2>
+
+            <div class="achievements-grid">
+
+                <!-- Achievement 1 -->
+                <div class="achievement-card sound-click">
+                    <div class="hud-corners"></div>
+                    <div class="badge-icon-box">
+                        <i class="fa-solid fa-crown gold"></i>
+                    </div>
+                    <h4>Mr. South India</h4>
+                    <span class="achievement-subtitle">Bodybuilding Championship</span>
+                    <p>Demonstrates extreme discipline, consistency, workload tolerance, and high-performance management
+                        under intense pressure.</p>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="achievement-card sound-click">
+                    <div class="hud-corners"></div>
+                    <div class="badge-icon-box">
+                        <i class="fa-solid fa-earth-americas gold"></i>
+                    </div>
+                    <h4>Guinness World Record</h4>
+                    <span class="achievement-subtitle">Largest Finger Painting</span>
+                    <p>Participated in creating the world's largest finger painting (3,000 sq m), demonstrating high
+                        scale coordination and teamwork.</p>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="achievement-card sound-click">
+                    <div class="hud-corners"></div>
+                    <div class="badge-icon-box">
+                        <i class="fa-solid fa-certificate bronze"></i>
+                    </div>
+                    <h4>Unity Game Development</h4>
+                    <span class="achievement-subtitle">Crash Course Certification</span>
+                    <p>Intensive self-directed 2024 – 2026 upskilling period, mastering physics pipelines, scripting
+                        protocols, and game builds.</p>
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="achievement-card sound-click">
+                    <div class="hud-corners"></div>
+                    <div class="badge-icon-box">
+                        <i class="fa-solid fa-shield-halved silver"></i>
+                    </div>
+                    <h4>Infosys Campus Connect</h4>
+                    <span class="achievement-subtitle">Foundation Program</span>
+                    <p>Achieved core foundations in object-oriented structures, programming modules, and software
+                        architecture pipelines.</p>
+                </div>
+
+                <!-- Achievement 5 -->
+                <div class="achievement-card sound-click">
+                    <div class="hud-corners"></div>
+                    <div class="badge-icon-box">
+                        <i class="fa-solid fa-volleyball bronze"></i>
+                    </div>
+                    <h4>Inter-District Volleyball</h4>
+                    <span class="achievement-subtitle">Tournament Competitor</span>
+                    <p>Fostered rapid communication, high levels of collaborative teamwork, and sports resilience in
+                        competitive environments.</p>
+                </div>
+
+                <!-- Achievement 6 -->
+                <div class="achievement-card sound-click">
+                    <div class="hud-corners"></div>
+                    <div class="badge-icon-box">
+                        <i class="fa-solid fa-users silver"></i>
+                    </div>
+                    <h4>CSI Active Member</h4>
+                    <span class="achievement-subtitle">Computer Society of India</span>
+                    <p>Actively engaged in technical seminars, coding conventions, and collaborative IT workshops.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Guild Join (Contact Form) -->
+        <section id="guild" class="section guild-section">
+            <h2 class="section-title"><i class="fa-solid fa-envelope"></i> JOIN THE GUILD</h2>
+
+            <div class="guild-grid">
+
+                <div class="guild-info-box">
+                    <div class="hud-corners"></div>
+                    <h3>Quest Submission Board</h3>
+                    <p class="guild-p">
+                        Looking for a passionate, B.E. CS graduate with Unity credentials, technical mentorship
+                        experience, and a strong work ethic?
+                        Submit a new quest below to contact Aravindraj.
+                    </p>
+
+                    <div class="quest-rewards-list">
+                        <h5>COMMUNICATION CHANNELS:</h5>
+                        <div class="channel-item">
+                            <i class="fa-solid fa-envelope-open-text channel-icon"></i>
+                            <div class="channel-details">
+                                <span class="channel-label">Direct Mail</span>
+                                <a href="mailto:aravindraj583@gmail.com" class="cyber-link">aravindraj583@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="channel-item">
+                            <i class="fa-solid fa-mobile-retro channel-icon"></i>
+                            <div class="channel-details">
+                                <span class="channel-label">Cellular Comm</span>
+                                <span class="channel-text">+91 9500546803</span>
+                            </div>
+                        </div>
+
+                        <div class="channel-item">
+                            <i class="fa-solid fa-location-crosshairs channel-icon"></i>
+                            <div class="channel-details">
+                                <span class="channel-label">Base Location</span>
+                                <span class="channel-text">Coimbatore, Tamil Nadu, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guild-form-container">
+                    <div class="hud-corners"></div>
+                    <form id="quest-contact-form" class="cyber-form">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="contact-name"><i class="fa-solid fa-user-tag"></i> RECRUITER NAME</label>
+                                <input type="text" id="contact-name" name="name" placeholder="E.g., John Doe" required>
+                                <div class="glow-border"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email"><i class="fa-solid fa-envelope"></i> RECRUITER EMAIL</label>
+                                <input type="email" id="contact-email" name="email" placeholder="john@studio.com"
+                                    required>
+                                <div class="glow-border"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject"><i class="fa-solid fa-scroll"></i> QUEST TITLE /
+                                SUBJECT</label>
+                            <input type="text" id="contact-subject" name="subject"
+                                placeholder="E.g., Unity Developer Opening" required>
+                            <div class="glow-border"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message"><i class="fa-solid fa-feather-pointed"></i> QUEST DESCRIPTION /
+                                DETAILS</label>
+                            <textarea id="contact-message" name="message" rows="5"
+                                placeholder="Detail the role, project, and tech requirements..." required></textarea>
+                            <div class="glow-border"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit-btn sound-click">
+                            <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> SUBMIT QUEST (SEND)</span>
+                            <span class="btn-glow"></span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive HUD Footer -->
+    <footer class="hud-footer">
+        <div class="footer-stats">
+            <span>PING: 42ms</span>
+            <span>FPS: 60</span>
+            <span>ENGINE: THREE.JS + GSAP</span>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2026 ARAVINDRAJ KASILINGAM. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <!-- Audio Toast Feedback -->
+    <div id="toast-notif" class="cyber-toast">
+        <div class="toast-indicator"></div>
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <div class="toast-message-box">
+            <span class="toast-title">QUEST SUBMITTED!</span>
+            <span class="toast-body">Message dispatched successfully. +100 XP Gained.</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/character-viewer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
